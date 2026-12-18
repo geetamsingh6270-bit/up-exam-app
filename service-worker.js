@@ -1,5 +1,5 @@
-const CACHE = "up-exam-app-v2";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./news.json"];
+const CACHE = "up-exam-app-v3";
+const FILES = ["./", "./index.html", "./question-bank.js", "./manifest.webmanifest", "./icon.svg", "./news.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES).catch(()=>{})));
   self.skipWaiting();
