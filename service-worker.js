@@ -1,4 +1,4 @@
-const CACHE = "up-exam-app-v6";
+const CACHE = "up-exam-app-v7";
 const FILES = ["./", "./index.html", "./question-bank.js", "./manifest.webmanifest", "./icon.svg", "./news.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES).catch(()=>{})));
@@ -11,6 +11,10 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+  if (url.pathname.endsWith("/question-bank.js")) {
+    event.respondWith(fetch(event.request, {cache:"no-store"}));
+    return;
+  }
   if (url.pathname.endsWith("/news.json")) {
     event.respondWith(fetch(event.request, {cache:"no-store"}).then(response => {
       if (response.ok) caches.open(CACHE).then(cache => cache.put("./news.json", response.clone()));
