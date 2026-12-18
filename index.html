@@ -60,7 +60,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <label>क्विज़ की तारीख</label><input type="date" id="dailyDate">
 <label>प्रश्नों की संख्या</label><select id="dailyCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
 <button onclick="startDaily()">चुनी हुई तारीख का अभ्यास खोलें</button>
-<p class="muted">नोट: तारीख चुनने से प्रश्न अपने-आप समाचार से नहीं आते। वास्तविक नवीनतम करेंट अफेयर्स के लिए विश्वसनीय स्रोत से सत्यापित प्रश्नों का दैनिक अपडेट/API कनेक्शन आवश्यक है।</p></div><div id="dailyArea" class="card hidden"></div></section>
+<p class="muted">नोट: क्विज़ के प्रश्न और समाचार अलग-अलग दिखाए जाते हैं। समाचार सरकारी PIB RSS से अपने-आप अपडेट होंगे; परीक्षा में उपयोग करने से पहले मूल स्रोत पढ़ें।</p></div>
+<div class="card"><div class="row"><h3>📰 लाइव सरकारी समाचार</h3><button class="secondary" onclick="loadLiveNews()">रिफ्रेश करें</button></div><p class="muted" id="newsStatus">समाचार लोड हो रहे हैं…</p><div id="liveNewsList"></div><p class="muted">स्रोत: PIB हिंदी RSS। अपडेट GitHub Actions के जरिए लगभग हर 6 घंटे में प्रकाशित होंगे।</p></div>
+<div id="dailyArea" class="card hidden"></div></section>
 <section id="progress" class="panel hidden"><div class="card"><h2>मेरी प्रगति</h2><div class="grid"><div class="stat"><b id="attempts">0</b><span>कुल प्रयास</span></div><div class="stat"><b id="best">0%</b><span>सर्वश्रेष्ठ स्कोर</span></div></div><p class="muted">प्रगति इसी ब्राउज़र के लोकल स्टोरेज में सेव होती है। ब्राउज़र डेटा हटाने पर मिट सकती है।</p><button class="secondary" onclick="resetProgress()">प्रगति रीसेट करें</button></div></section>
 </main><footer>UP Exam तैयारी ऐप • अभ्यास सामग्री को आधिकारिक पाठ्यक्रम व नवीनतम अधिसूचनाओं से मिलाएँ।</footer>
 <script>
@@ -128,8 +130,37 @@ function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;document.ge
 function saveResult(p){let d=JSON.parse(localStorage.getItem('upExamProgress')||'{"attempts":0,"best":0}');d.attempts++;d.best=Math.max(d.best,p);localStorage.setItem('upExamProgress',JSON.stringify(d));}
 function loadProgress(){let d=JSON.parse(localStorage.getItem('upExamProgress')||'{"attempts":0,"best":0}');document.getElementById('attempts').textContent=d.attempts;document.getElementById('best').textContent=d.best+'%';}
 function resetProgress(){if(confirm('क्या आप पूरी प्रगति मिटाना चाहते हैं?')){localStorage.removeItem('upExamProgress');loadProgress();}}
+
+async function loadLiveNews(){
+  const status=document.getElementById('newsStatus');
+  const list=document.getElementById('liveNewsList');
+  if(!status || !list) return;
+  status.textContent='सरकारी समाचार लोड हो रहे हैं…';
+  try{
+    const res=await fetch('./news.json?ts='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error('समाचार फाइल अभी उपलब्ध नहीं है');
+    const data=await res.json();
+    const items=Array.isArray(data.items)?data.items:[];
+    if(!items.length){status.textContent='अभी समाचार उपलब्ध नहीं हैं। कुछ समय बाद फिर प्रयास करें।';list.innerHTML='';return;}
+    status.textContent='आखिरी अपडेट: '+(data.updated_at||'उपलब्ध नहीं')+' • '+items.length+' समाचार';
+    list.innerHTML=items.slice(0,30).map(item=>{
+      const title=escapeNews(item.title||'शीर्षक उपलब्ध नहीं');
+      const desc=escapeNews(item.description||'');
+      const date=escapeNews(item.pub_date||'');
+      const url=safeNewsUrl(item.link||'');
+      return `<article class="answer"><b>${title}</b>${date?`<div class="muted">${date}</div>`:''}${desc?`<p>${desc}</p>`:''}${url?`<a href="${url}" target="_blank" rel="noopener">मूल सरकारी समाचार पढ़ें ↗</a>`:''}</article>`;
+    }).join('');
+  }catch(e){
+    status.textContent='समाचार अभी लोड नहीं हो सके। इंटरनेट चालू रखें और थोड़ी देर बाद रिफ्रेश करें।';
+    list.innerHTML='<p class="muted">पहली बार अपडेट होने के बाद यहाँ PIB के समाचार दिखाई देंगे।</p>';
+  }
+}
+function escapeNews(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeNewsUrl(s){try{const u=new URL(s);return (u.protocol==='https:'&&u.hostname.endsWith('pib.gov.in'))?u.href:'';}catch(e){return '';}}
+
 document.getElementById('today').textContent=new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
 document.getElementById('dailyDate').value=new Date().toISOString().slice(0,10);
+loadLiveNews();
 </script>
 <script>
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
