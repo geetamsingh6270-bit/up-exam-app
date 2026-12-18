@@ -145,5 +145,17 @@
   panel.scrollIntoView({behavior:"smooth",block:"center"});
  });
  document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(".map-topic-v5").forEach(n=>{n.setAttribute("role","button");n.setAttribute("tabindex","0");});});
- const style=document.createElement("style");style.textContent=".map-nodes span{cursor:pointer;touch-action:manipulation;border:1px solid #d6e2fa;border-radius:10px;padding:9px 12px;background:#fff;color:#24344f;font:inherit}.map-nodes span:active{background:#dce8ff}.click-detail-v5{background:#eef6ff;border:1px solid #cbdcf7;border-radius:12px;padding:14px;margin:12px 0;line-height:1.75}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.detail-head small{display:block;color:#64748b;margin-top:3px}.detail-close{border:0;border-radius:50%;width:34px;height:34px;font-size:23px;background:#dce8ff;color:#173d87}.click-detail-v5 ul{padding-left:21px}.click-detail-v5 li{margin:8px 0}.exam-tip{background:#fff8df;padding:10px;border-radius:8px;margin-top:10px}";document.head.append(style);
+
+ window.openTopicDetailV6=function(node){
+  if(!node)return;
+  const card=node.closest(".clean-topic-v4");if(!card)return;
+  const label=norm(node.dataset.subtopic||node.textContent),detail=DETAILS[label];
+  let panel=card.querySelector(".click-detail-v5");
+  if(!panel){panel=document.createElement("section");panel.className="click-detail-v5";node.closest(".map-v4").after(panel);}
+  if(!detail){panel.innerHTML="<b>"+label+"</b><p>इस उप-विषय की सामग्री तैयार की जा रही है।</p>";}
+  else panel.innerHTML='<div class="detail-head"><div><b>📚 '+detail.title+'</b><small>माइंड मैप से चुना गया उप-विषय</small></div><button type="button" class="detail-close" aria-label="बंद करें">×</button></div><ul>'+detail.body.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="exam-tip"><b>🎯 परीक्षा फोकस:</b> '+detail.exam+'</div>';
+  const close=panel.querySelector(".detail-close");if(close)close.onclick=()=>panel.remove();
+  panel.scrollIntoView({behavior:"smooth",block:"center"});
+ };
+\n const style=document.createElement("style");style.textContent=".map-nodes span{cursor:pointer;touch-action:manipulation;border:1px solid #d6e2fa;border-radius:10px;padding:9px 12px;background:#fff;color:#24344f;font:inherit}.map-nodes span:active{background:#dce8ff}.click-detail-v5{background:#eef6ff;border:1px solid #cbdcf7;border-radius:12px;padding:14px;margin:12px 0;line-height:1.75}.detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.detail-head small{display:block;color:#64748b;margin-top:3px}.detail-close{border:0;border-radius:50%;width:34px;height:34px;font-size:23px;background:#dce8ff;color:#173d87}.click-detail-v5 ul{padding-left:21px}.click-detail-v5 li{margin:8px 0}.exam-tip{background:#fff8df;padding:10px;border-radius:8px;margin-top:10px}";document.head.append(style);
 })();
