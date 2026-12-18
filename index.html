@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <header><div class="wrap"><h1>📘 UP Exam तैयारी ऐप</h1><p>उत्तर प्रदेश की विभिन्न प्रतियोगी परीक्षाओं के लिए विषयवार अभ्यास, मॉक टेस्ट और दैनिक करेंट अफेयर्स</p></div></header>
 <main class="wrap">
 <div class="tabs" id="tabs">
-<button class="active" data-tab="home">होम</button><button data-tab="practice">विषयवार अभ्यास</button><button data-tab="mock">मॉक टेस्ट</button><button data-tab="daily">दैनिक करेंट अफेयर्स</button><button data-tab="progress">मेरी प्रगति</button>
+<button class="active" data-tab="home">होम</button><button data-tab="practice">विषयवार अभ्यास</button><button data-tab="hindi">हिंदी नोट्स + MCQ</button><button data-tab="mock">मॉक टेस्ट</button><button data-tab="daily">दैनिक करेंट अफेयर्स</button><button data-tab="progress">मेरी प्रगति</button>
 </div>
 <section id="home" class="panel">
 <div class="card"><h2>अपनी तैयारी शुरू करें</h2><p class="muted">UP RO/ARO, UPSSSC PET, लेखपाल, पुलिस, सचिवालय, शिक्षक एवं अन्य UP परीक्षाओं के सामान्य विषय।</p>
@@ -48,6 +48,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div class="card"><h2>विषयवार अभ्यास</h2><label>विषय चुनें</label><select id="subject"><option value="सामान्य अध्ययन">सामान्य अध्ययन (RO/ARO)</option><option value="गणित">गणित</option><option value="रीजनिंग">रीजनिंग</option><option value="हिंदी">हिंदी</option><option value="कंप्यूटर">कंप्यूटर</option><option value="सामान्य ज्ञान">सामान्य ज्ञान</option><option value="उत्तर प्रदेश सामान्य ज्ञान">उत्तर प्रदेश सामान्य ज्ञान</option><option value="करेंट अफेयर्स">करेंट अफेयर्स</option></select><p class="muted" id="subjectCount"></p><button style="margin-top:10px" onclick="startPractice()">प्रश्न शुरू करें</button></div>
 <div id="quizArea" class="card hidden"></div>
 </section>
+<section id="hindi" class="panel hidden">
+<div class="card"><h2>📚 हिंदी: सेक्शन-वाइज नोट्स और MCQ</h2><p class="muted">टॉपिक चुनें, पहले नोट्स पढ़ें और फिर उसी टॉपिक के प्रश्न हल करें।</p>
+<label>हिंदी टॉपिक चुनें</label><select id="hindiTopic"></select>
+<div id="hindiNotes" class="answer" style="white-space:pre-wrap;line-height:1.8"></div>
+<div class="row" style="margin-top:12px"><button onclick="startHindiTopicPractice()">इसी टॉपिक का MCQ टेस्ट शुरू करें</button></div>
+</div><div id="hindiQuizArea" class="card hidden"></div></section>
 <section id="mock" class="panel hidden"><div class="card"><h2>परीक्षा-वार मॉक टेस्ट</h2>
 <label>परीक्षा चुनें</label><select id="mockExam"><option>सभी UP प्रतियोगी परीक्षाएँ</option><option>UP RO/ARO</option><option>UPSSSC PET</option><option>UP पुलिस</option><option>लेखपाल / VDO</option></select>
 <label>प्रश्नों की संख्या</label><select id="mockCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
@@ -65,13 +71,33 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div id="dailyArea" class="card hidden"></div></section>
 <section id="progress" class="panel hidden"><div class="card"><h2>मेरी प्रगति</h2><div class="grid"><div class="stat"><b id="attempts">0</b><span>कुल प्रयास</span></div><div class="stat"><b id="best">0%</b><span>सर्वश्रेष्ठ स्कोर</span></div></div><p class="muted">प्रगति इसी ब्राउज़र के लोकल स्टोरेज में सेव होती है। ब्राउज़र डेटा हटाने पर मिट सकती है।</p><button class="secondary" onclick="resetProgress()">प्रगति रीसेट करें</button></div></section>
 </main><footer>UP Exam तैयारी ऐप • अभ्यास सामग्री को आधिकारिक पाठ्यक्रम व नवीनतम अधिसूचनाओं से मिलाएँ।</footer>
-<script src="./question-bank.js?v=7"></script>
+<script src="./question-bank.js?v=7"></script><script src="./hindi-study.js?v=1"></script>
 <script>
 const banks=window.UP_QUESTION_BANK||{};
 let current=[],idx=0,answers=[],mode="practice",timerId=null,remaining=0;
 function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='progress')loadProgress();}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 function startPractice(){mode="practice";current=banks[document.getElementById('subject').value]||[];if(!current.length){alert('इस विषय के प्रश्न अभी उपलब्ध नहीं हैं।');return;}begin('quizArea');}
+
+function initHindiStudy(){
+ const sel=document.getElementById('hindiTopic');
+ if(!sel || !window.HINDI_STUDY) return;
+ sel.innerHTML=Object.keys(HINDI_STUDY.topics).map(t=>'<option value="'+t+'">'+t+'</option>').join('');
+ sel.addEventListener('change',renderHindiNotes);
+ renderHindiNotes();
+}
+function renderHindiNotes(){
+ const t=document.getElementById('hindiTopic').value;
+ const item=HINDI_STUDY.topics[t];
+ document.getElementById('hindiNotes').textContent=item.notes;
+}
+function startHindiTopicPractice(){
+ const t=document.getElementById('hindiTopic').value;
+ current=HINDI_STUDY.topics[t].questions;
+ mode='practice';
+ begin('hindiQuizArea');
+}
+
 function updateBankCounts(){
  const subject=document.getElementById('subject');
  const count=(banks[subject.value]||[]).length;
@@ -153,6 +179,7 @@ function safeNewsUrl(s){try{const u=new URL(s);return (u.protocol==='https:'&&u.
 document.getElementById('today').textContent=new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
 document.getElementById('dailyDate').value=new Date().toISOString().slice(0,10);
 updateBankCounts();
+initHindiStudy();
 loadLiveNews();
 </script>
 <script>
