@@ -99,9 +99,7 @@ function initHindiStudy(){
 function renderHindiNotes(){
  const t=document.getElementById('hindiTopic').value;
  const item=HINDI_STUDY.topics[t];
- document.getElementById('hindiNotes').textContent=item.notes+"
-
-इस टॉपिक में "+item.questions.length+" MCQ उपलब्ध हैं।";
+ document.getElementById('hindiNotes').textContent=item.notes+"\\n\\nइस टॉपिक में "+item.questions.length+" MCQ उपलब्ध हैं।";
 }
 function startHindiTopicPractice(){
  const t=document.getElementById('hindiTopic').value;
