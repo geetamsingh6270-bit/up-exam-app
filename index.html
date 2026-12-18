@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div id="hindiNotes" class="answer" style="white-space:pre-wrap;line-height:1.8"></div>
 <div class="row" style="margin-top:12px"><button onclick="startHindiTopicPractice()">इसी टॉपिक का MCQ टेस्ट शुरू करें</button></div>
 </div><div id="hindiQuizArea" class="card hidden"></div></section>
-<section id="roadmap" class="panel hidden"><div class="card"><h2>🧭 सभी विषयों का 80/20 अध्ययन रोडमैप</h2><p class="muted">पहले उच्च-प्राथमिकता अवधारणाएँ पढ़ें, फिर टॉपिक मैप और Sticky Notes से रिवीजन करें।</p><label>विषय चुनें</label><select id="roadmapSubject"></select><div id="roadmapContent"></div></div></section>
+<section id="roadmap" class="panel hidden"><div class="card"><h2>🧭 सभी विषयों का 80/20 अध्ययन रोडमैप</h2><p class="muted">पहले उच्च-प्राथमिकता अवधारणाएँ पढ़ें, फिर टॉपिक मैप और Sticky Notes से रिवीजन करें।</p><label>विषय चुनें</label><select id="roadmapSubject"></select><div id="roadmapContent"></div><div id="roadmapQuizArea" class="card hidden"></div></div></section>
 <section id="mock" class="panel hidden"><div class="card"><h2>परीक्षा-वार मॉक टेस्ट</h2>
 <label>परीक्षा चुनें</label><select id="mockExam"><option>सभी UP प्रतियोगी परीक्षाएँ</option><option>UP RO/ARO</option><option>UPSSSC PET</option><option>UP पुलिस</option><option>लेखपाल / VDO</option></select>
 <label>प्रश्नों की संख्या</label><select id="mockCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div id="dailyArea" class="card hidden"></div></section>
 <section id="progress" class="panel hidden"><div class="card"><h2>मेरी प्रगति</h2><div class="grid"><div class="stat"><b id="attempts">0</b><span>कुल प्रयास</span></div><div class="stat"><b id="best">0%</b><span>सर्वश्रेष्ठ स्कोर</span></div></div><p class="muted">प्रगति इसी ब्राउज़र के लोकल स्टोरेज में सेव होती है। ब्राउज़र डेटा हटाने पर मिट सकती है।</p><button class="secondary" onclick="resetProgress()">प्रगति रीसेट करें</button></div></section>
 </main><footer>UP Exam तैयारी ऐप • अभ्यास सामग्री को आधिकारिक पाठ्यक्रम व नवीनतम अधिसूचनाओं से मिलाएँ।</footer>
-<script src="./question-bank.js?v=16"></script><script src="./question-batch-1.js?v=16"></script><script src="./hindi-study.js?v=16"></script><script src="./hindi-mcq-extra.js?v=16"></script><script src="./hindi-hard-topics.js?v=16"></script><script src="./study-roadmap-v17.js"></script>
+<script src="./question-bank.js?v=17"></script><script src="./question-batch-1.js?v=17"></script><script src="./hindi-study.js?v=17"></script><script src="./hindi-mcq-extra.js?v=17"></script><script src="./hindi-hard-topics.js?v=17"></script><script src="./study-roadmap-v17.js"></script><script src="./topic-quizzes-v1.js"></script>
 <script>
 const banks=window.UP_QUESTION_BANK||{};
 let current=[],idx=0,answers=[],mode="practice",timerId=null,remaining=0;
@@ -87,8 +87,15 @@ function initRoadmap(){
 }
 function renderRoadmap(){
  const s=document.getElementById("roadmapSubject").value, item=UP_STUDY_ROADMAP[s], box=document.getElementById("roadmapContent");
- box.innerHTML=`<div class="notice" style="margin:12px 0">${item.examNote}</div>`+item.topics.map((t,i)=>{const note=(window.UP_STICKY_DETAILS&&UP_STICKY_DETAILS[s]&&UP_STICKY_DETAILS[s][t[0]])||t[3];return `<div class="answer" style="margin:10px 0"><b>${i+1}. ${t[0]}</b><p><b>टॉपिक मैप:</b> ${t[1]}</p><p><b>80/20 पढ़ाई:</b> ${t[2]}</p><div style="background:#fff8df;border-left:4px solid #e0a52b;border-radius:8px;padding:12px;margin-top:10px;line-height:1.85;white-space:normal"><b>📌 विस्तृत Sticky Notes</b><p style="margin:7px 0 0">${note}</p></div></div>`;}).join("");
+ const doneMap=JSON.parse(localStorage.getItem("upRoadmapDone")||"{}");
+ box.innerHTML=`<div class="notice" style="margin:12px 0">${item.examNote}</div>`+item.topics.map((t,i)=>{
+ const note=(window.UP_STICKY_DETAILS&&UP_STICKY_DETAILS[s]&&UP_STICKY_DETAILS[s][t[0]])||t[3];
+ const key=s+"|"+t[0], done=doneMap[key]===true, quiz=window.UP_TOPIC_QUIZZES&&UP_TOPIC_QUIZZES[key];
+ return `<div class="answer" style="margin:10px 0"><b>${i+1}. ${t[0]}</b><p><b>🧠 टॉपिक मैप:</b> ${t[1]}</p><p><b>🎯 80/20 पढ़ाई:</b> ${t[2]}</p><div style="background:#fff8df;border-left:4px solid #e0a52b;border-radius:8px;padding:12px;margin-top:10px;line-height:1.85"><b>📌 विस्तृत Sticky Notes</b><p style="margin:7px 0 0">${note}</p></div><div class="row" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" style="width:auto" ${done?"checked":""} onchange="setRoadmapDone(this.dataset.key,this.checked)" data-key="${key}"> टॉपिक पूरा</label><button class="secondary" ${quiz?"":"disabled"} onclick="startTopicQuiz(this.dataset.key)" data-key="${key}">${quiz?"25 प्रश्नों का टेस्ट":"टेस्ट जल्द जोड़ा जाएगा"}</button></div></div>`;
+ }).join("");
 }
+function setRoadmapDone(key,value){const d=JSON.parse(localStorage.getItem("upRoadmapDone")||"{}");d[key]=value;localStorage.setItem("upRoadmapDone",JSON.stringify(d));}
+function startTopicQuiz(key){const pool=window.UP_TOPIC_QUIZZES&&window.UP_TOPIC_QUIZZES[key];if(!pool||!pool.length){alert("इस टॉपिक का टेस्ट अभी तैयार नहीं है।");return;}current=pool;mode="practice";begin("roadmapQuizArea");document.getElementById("roadmapQuizArea").scrollIntoView({behavior:"smooth",block:"start"});}
 function initHindiStudy(){
  const sel=document.getElementById('hindiTopic');
  if(!sel || !window.HINDI_STUDY) return;
