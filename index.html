@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <header><div class="wrap"><h1>📘 UP Exam तैयारी ऐप</h1><p>उत्तर प्रदेश की विभिन्न प्रतियोगी परीक्षाओं के लिए विषयवार अभ्यास, मॉक टेस्ट और दैनिक करेंट अफेयर्स</p></div></header>
 <main class="wrap">
 <div class="tabs" id="tabs">
-<button class="active" data-tab="home">होम</button><button data-tab="practice">विषयवार अभ्यास</button><button data-tab="hindi">हिंदी नोट्स + MCQ</button><button data-tab="mock">मॉक टेस्ट</button><button data-tab="daily">दैनिक करेंट अफेयर्स</button><button data-tab="progress">मेरी प्रगति</button>
+<button class="active" data-tab="home">होम</button><button data-tab="practice">विषयवार अभ्यास</button><button data-tab="hindi">हिंदी नोट्स + MCQ</button><button data-tab="roadmap">80/20 रोडमैप</button><button data-tab="mock">मॉक टेस्ट</button><button data-tab="daily">दैनिक करेंट अफेयर्स</button><button data-tab="progress">मेरी प्रगति</button>
 </div>
 <section id="home" class="panel">
 <div class="card"><h2>अपनी तैयारी शुरू करें</h2><p class="muted">UP RO/ARO, UPSSSC PET, लेखपाल, पुलिस, सचिवालय, शिक्षक एवं अन्य UP परीक्षाओं के सामान्य विषय।</p>
@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div id="hindiNotes" class="answer" style="white-space:pre-wrap;line-height:1.8"></div>
 <div class="row" style="margin-top:12px"><button onclick="startHindiTopicPractice()">इसी टॉपिक का MCQ टेस्ट शुरू करें</button></div>
 </div><div id="hindiQuizArea" class="card hidden"></div></section>
-<section id="mock" class="panel hidden"><div class="card"><h2>परीक्षा-वार मॉक टेस्ट</h2>
+<section id="roadmap" class="panel hidden"><div class="card"><h2>🧭 सभी विषयों का 80/20 अध्ययन रोडमैप</h2><p class="muted">पहले उच्च-प्राथमिकता अवधारणाएँ पढ़ें, फिर टॉपिक मैप और Sticky Notes से रिवीजन करें।</p><label>विषय चुनें</label><select id="roadmapSubject"></select><div id="roadmapContent"></div></div></section>\n<section id="mock" class="panel hidden"><div class="card"><h2>परीक्षा-वार मॉक टेस्ट</h2>
 <label>परीक्षा चुनें</label><select id="mockExam"><option>सभी UP प्रतियोगी परीक्षाएँ</option><option>UP RO/ARO</option><option>UPSSSC PET</option><option>UP पुलिस</option><option>लेखपाल / VDO</option></select>
 <label>प्रश्नों की संख्या</label><select id="mockCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
 <label>समय सीमा</label><select id="duration"><option value="10">10 मिनट</option><option value="30">30 मिनट</option><option value="60">60 मिनट</option><option value="120">120 मिनट</option></select>
@@ -71,7 +71,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div id="dailyArea" class="card hidden"></div></section>
 <section id="progress" class="panel hidden"><div class="card"><h2>मेरी प्रगति</h2><div class="grid"><div class="stat"><b id="attempts">0</b><span>कुल प्रयास</span></div><div class="stat"><b id="best">0%</b><span>सर्वश्रेष्ठ स्कोर</span></div></div><p class="muted">प्रगति इसी ब्राउज़र के लोकल स्टोरेज में सेव होती है। ब्राउज़र डेटा हटाने पर मिट सकती है।</p><button class="secondary" onclick="resetProgress()">प्रगति रीसेट करें</button></div></section>
 </main><footer>UP Exam तैयारी ऐप • अभ्यास सामग्री को आधिकारिक पाठ्यक्रम व नवीनतम अधिसूचनाओं से मिलाएँ।</footer>
-<script src="./question-bank.js?v=7"></script><script src="./hindi-study.js?v=1"></script><script src="./hindi-mcq-extra.js?v=1"></script><script src="./hindi-hard-topics.js?v=1"></script>
+<script src="./question-bank.js?v=7"></script><script src="./hindi-study.js?v=1"></script><script src="./hindi-mcq-extra.js?v=1"></script><script src="./hindi-hard-topics.js?v=1"></script><script src="./study-roadmap.js?v=1"></script>
 <script>
 const banks=window.UP_QUESTION_BANK||{};
 let current=[],idx=0,answers=[],mode="practice",timerId=null,remaining=0;
@@ -79,7 +79,7 @@ function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.add('
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 function startPractice(){mode="practice";current=banks[document.getElementById('subject').value]||[];if(!current.length){alert('इस विषय के प्रश्न अभी उपलब्ध नहीं हैं।');return;}begin('quizArea');}
 
-function initHindiStudy(){
+function initRoadmap(){\n const sel=document.getElementById("roadmapSubject"); if(!sel||!window.UP_STUDY_ROADMAP)return;\n sel.innerHTML=Object.keys(UP_STUDY_ROADMAP).map(s=>`<option value="${s}">${s}</option>`).join("");\n sel.addEventListener("change",renderRoadmap); renderRoadmap();\n}\nfunction renderRoadmap(){\n const s=document.getElementById("roadmapSubject").value, item=UP_STUDY_ROADMAP[s], box=document.getElementById("roadmapContent");\n box.innerHTML=`<div class="notice" style="margin:12px 0">${item.examNote}</div>`+item.topics.map((t,i)=>`<div class="answer" style="margin:10px 0"><b>${i+1}. ${t[0]}</b><p><b>टॉपिक मैप:</b> ${t[1]}</p><p><b>80/20 पढ़ाई:</b> ${t[2]}</p><p><b>📌 Sticky Note:</b> ${t[3]}</p></div>`).join("");\n}\nfunction initHindiStudy(){
  const sel=document.getElementById('hindiTopic');
  if(!sel || !window.HINDI_STUDY) return;
  sel.innerHTML=Object.keys(HINDI_STUDY.topics).map(t=>'<option value="'+t+'">'+t+'</option>').join('');
