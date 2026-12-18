@@ -45,7 +45,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div class="card"><h3>महत्वपूर्ण सूचना</h3><div class="notice">यह अपग्रेडेड ढाँचा परीक्षा-वार मॉक टेस्ट, 10/25/50/100 प्रश्न चयन और तारीख-आधारित करेंट अफेयर्स सेक्शन देता है। अभी शामिल प्रश्न सीमित डेमो बैंक हैं—100 अलग-अलग सत्यापित प्रश्न और लाइव दैनिक करेंट अफेयर्स के लिए बड़ा प्रश्न बैंक/API अपडेट जोड़ना बाकी है। ऐप बिना इंटरनेट-स्रोत के ताज़ा समाचार का दावा नहीं करता।</div></div>
 </section>
 <section id="practice" class="panel hidden">
-<div class="card"><h2>विषयवार अभ्यास</h2><label>विषय चुनें</label><select id="subject"><option value="गणित">गणित</option><option value="रीजनिंग">रीजनिंग</option><option value="हिंदी">हिंदी</option><option value="कंप्यूटर">कंप्यूटर</option><option value="सामान्य ज्ञान">सामान्य ज्ञान</option><option value="उत्तर प्रदेश सामान्य ज्ञान">उत्तर प्रदेश सामान्य ज्ञान</option><option value="करेंट अफेयर्स">करेंट अफेयर्स</option></select><button style="margin-top:10px" onclick="startPractice()">प्रश्न शुरू करें</button></div>
+<div class="card"><h2>विषयवार अभ्यास</h2><label>विषय चुनें</label><select id="subject"><option value="गणित">गणित</option><option value="रीजनिंग">रीजनिंग</option><option value="हिंदी">हिंदी</option><option value="कंप्यूटर">कंप्यूटर</option><option value="सामान्य ज्ञान">सामान्य ज्ञान</option><option value="उत्तर प्रदेश सामान्य ज्ञान">उत्तर प्रदेश सामान्य ज्ञान</option><option value="करेंट अफेयर्स">करेंट अफेयर्स</option></select><p class="muted" id="subjectCount"></p><button style="margin-top:10px" onclick="startPractice()">प्रश्न शुरू करें</button></div>
 <div id="quizArea" class="card hidden"></div>
 </section>
 <section id="mock" class="panel hidden"><div class="card"><h2>परीक्षा-वार मॉक टेस्ट</h2>
@@ -53,7 +53,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <label>प्रश्नों की संख्या</label><select id="mockCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
 <label>समय सीमा</label><select id="duration"><option value="10">10 मिनट</option><option value="30">30 मिनट</option><option value="60">60 मिनट</option><option value="120">120 मिनट</option></select>
 <p class="muted">मॉक टेस्ट चुनी गई परीक्षा के सामान्य विषयों के अनुरूप बनाया गया है। आधिकारिक परीक्षा पैटर्न/नवीनतम पाठ्यक्रम अलग से जाँचें।</p>
-<button onclick="startMock()">मॉक टेस्ट शुरू करें</button><div id="timer" class="muted" style="margin-top:10px"></div></div><div id="mockArea" class="card hidden"></div></section>
+<p class="muted" id="mockBankCount"></p><button onclick="startMock()">मॉक टेस्ट शुरू करें</button><div id="timer" class="muted" style="margin-top:10px"></div></div><div id="mockArea" class="card hidden"></div></section>
 <section id="daily" class="panel hidden"><div class="card"><div class="row"><h2>दैनिक करेंट अफेयर्स क्विज़</h2><span class="muted" id="today"></span></div>
 <div class="notice">महत्वपूर्ण: आज के नवीनतम प्रश्न इस डेमो फ़ाइल में लाइव अपडेट नहीं होते। परीक्षा में पढ़ने से पहले PIB, सरकारी मंत्रालयों, UP सरकार और विश्वसनीय समाचार स्रोतों से तारीख व तथ्य जाँचें।</div>
 <p>हर तारीख के लिए राष्ट्रीय, अंतरराष्ट्रीय, अर्थव्यवस्था, विज्ञान-तकनीक, खेल और उत्तर प्रदेश करेंट अफेयर्स का अलग सेट रखा जा सकता है। नीचे तारीख चुनकर उस दिन का सेट खोलें।</p>
@@ -65,33 +65,23 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div id="dailyArea" class="card hidden"></div></section>
 <section id="progress" class="panel hidden"><div class="card"><h2>मेरी प्रगति</h2><div class="grid"><div class="stat"><b id="attempts">0</b><span>कुल प्रयास</span></div><div class="stat"><b id="best">0%</b><span>सर्वश्रेष्ठ स्कोर</span></div></div><p class="muted">प्रगति इसी ब्राउज़र के लोकल स्टोरेज में सेव होती है। ब्राउज़र डेटा हटाने पर मिट सकती है।</p><button class="secondary" onclick="resetProgress()">प्रगति रीसेट करें</button></div></section>
 </main><footer>UP Exam तैयारी ऐप • अभ्यास सामग्री को आधिकारिक पाठ्यक्रम व नवीनतम अधिसूचनाओं से मिलाएँ।</footer>
+<script src="./question-bank.js"></script>
 <script>
-const banks={
-"गणित":[
-["यदि 240 का 25% कितना है?",["40","50","60","70"],2,"240 × 25/100 = 60।"],
-["18 और 24 का महत्तम समापवर्तक क्या है?",["3","6","9","12"],1,"18 और 24 का सबसे बड़ा उभयनिष्ठ गुणनखंड 6 है।"]],
-"रीजनिंग":[
-["श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?",["36","40","42","44"],2,"अंतर 4, 6, 8, 10 है; अगला अंतर 12 होगा।"],
-["यदि CAT को DBU लिखा जाए, तो DOG को कैसे लिखेंगे?",["EPH","EOG","FPH","DPH"],0,"हर अक्षर के बाद वाला अक्षर लिया गया है।"]],
-"हिंदी":[
-["‘अग्नि’ का पर्यायवाची कौन-सा है?",["अनल","अंबर","अचल","अमृत"],0,"अनल का अर्थ अग्नि है।"],
-["‘जो कभी न मरे’ के लिए एक शब्द है—",["अजर","अमर","अटल","अभय"],1,"अमर का अर्थ है जिसकी मृत्यु न हो।"]],
-"कंप्यूटर":[
-["CPU का पूरा नाम क्या है?",["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],0,"CPU का पूरा नाम Central Processing Unit है।"],
-["कंप्यूटर में अस्थायी मेमोरी किसे कहते हैं?",["ROM","RAM","DVD","Hard Disk"],1,"RAM में डेटा अस्थायी रूप से रहता है।"]],
-"सामान्य ज्ञान":[
-["भारतीय संविधान कब लागू हुआ?",["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],1,"संविधान 26 जनवरी 1950 को लागू हुआ।"],
-["भारत का राष्ट्रीय जलीय जीव कौन है?",["मगरमच्छ","गंगा नदी डॉल्फिन","कछुआ","नीली व्हेल"],1,"गंगा नदी डॉल्फिन भारत का राष्ट्रीय जलीय जीव है।"]],
-"उत्तर प्रदेश सामान्य ज्ञान":[
-["उत्तर प्रदेश की राजधानी क्या है?",["कानपुर","प्रयागराज","लखनऊ","वाराणसी"],2,"लखनऊ उत्तर प्रदेश की राजधानी है।"],
-["दुधवा राष्ट्रीय उद्यान उत्तर प्रदेश के किस क्षेत्र में स्थित है?",["बुंदेलखंड","तराई क्षेत्र","पूर्वांचल","रोहिलखंड"],1,"दुधवा राष्ट्रीय उद्यान लखीमपुर खीरी के तराई क्षेत्र में है।"]],
-"करेंट अफेयर्स":[
-["करेंट अफेयर्स पढ़ते समय किसी सरकारी योजना की पुष्टि के लिए सबसे उपयुक्त प्राथमिक स्रोत क्या है?",["सोशल मीडिया पोस्ट","संबंधित मंत्रालय/सरकार की आधिकारिक वेबसाइट","अनाम मैसेज फॉरवर्ड","बिना स्रोत का ब्लॉग"],1,"योजना की जानकारी के लिए संबंधित मंत्रालय या सरकारी विभाग का आधिकारिक स्रोत प्राथमिक है।"]
-]};
+const banks=window.UP_QUESTION_BANK||{};
 let current=[],idx=0,answers=[],mode="practice",timerId=null,remaining=0;
 function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='progress')loadProgress();}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
-function startPractice(){mode="practice";current=banks[document.getElementById('subject').value]||[];begin('quizArea');}
+function startPractice(){mode="practice";current=banks[document.getElementById('subject').value]||[];if(!current.length){alert('इस विषय के प्रश्न अभी उपलब्ध नहीं हैं।');return;}begin('quizArea');}
+function updateBankCounts(){
+ const subject=document.getElementById('subject');
+ const count=(banks[subject.value]||[]).length;
+ const info=document.getElementById('subjectCount');
+ if(info) info.textContent='इस विषय में अभी '+count+' प्रश्न उपलब्ध हैं।';
+ const total=Object.values(banks).reduce((n,a)=>n+a.length,0);
+ const mock=document.getElementById('mockBankCount');
+ if(mock) mock.textContent='सभी विषयों में कुल '+total+' प्रश्न उपलब्ध हैं। चुने गए टेस्ट में उपलब्ध प्रश्न ही पूछे जाएँगे।';
+}
+document.getElementById('subject').addEventListener('change',updateBankCounts);
 function selectCount(pool,n){
   // Current bundled bank is a starter set. Expand it with verified questions to make
   // every 25/50/100-question set fully unique.
@@ -117,6 +107,8 @@ function startMock(){
   if(exam==="UP RO/ARO") pool=[...banks["हिंदी"],...banks["सामान्य ज्ञान"],...banks["उत्तर प्रदेश सामान्य ज्ञान"],...banks["कंप्यूटर"],...banks["गणित"],...banks["रीजनिंग"]];
   if(exam==="UPSSSC PET" || exam==="लेखपाल / VDO") pool=[...banks["सामान्य ज्ञान"],...banks["उत्तर प्रदेश सामान्य ज्ञान"],...banks["हिंदी"],...banks["गणित"],...banks["रीजनिंग"]];
   current=selectCount(pool,n);
+  if(current.length<n) alert('इस परीक्षा के लिए अभी '+current.length+' अलग प्रश्न उपलब्ध हैं। प्रश्न बैंक बढ़ने पर पूरे '+n+' प्रश्न मिलेंगे।');
+  if(!current.length){alert('प्रश्न उपलब्ध नहीं हैं।');return;}
   remaining=Number(document.getElementById('duration').value)*60;
   begin('mockArea');tick();
 }
@@ -160,6 +152,7 @@ function safeNewsUrl(s){try{const u=new URL(s);return (u.protocol==='https:'&&u.
 
 document.getElementById('today').textContent=new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
 document.getElementById('dailyDate').value=new Date().toISOString().slice(0,10);
+updateBankCounts();
 loadLiveNews();
 </script>
 <script>
