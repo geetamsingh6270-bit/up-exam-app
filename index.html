@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UP Exam तैयारी ऐप</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#142d68">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#2457d6;--line:#dce4f0;--green:#12805c;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#142d68,#2868d8);color:white;padding:22px 16px}header h1{margin:0 0 6px;font-size:25px}header p{margin:0;opacity:.9;font-size:14px}
+.wrap{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:12px;font-weight:650}
+.tabs button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 3px 14px #1e3a8a0a}
+h2{font-size:19px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f5f8ff;border-radius:12px;padding:12px}.stat b{display:block;font-size:21px;color:var(--blue)}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;background:var(--blue);color:#fff;font-weight:650}
+button.secondary{background:#eaf0ff;color:#2147a5}button:disabled{opacity:.45;cursor:not-allowed}
+select,input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+.option{display:block;width:100%;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);margin:8px 0;padding:12px;border-radius:11px;font-weight:500}
+.option.selected{border:2px solid var(--blue);background:#eef4ff}.option.correct{border:2px solid var(--green);background:#eaf8f2}.option.wrong{border:2px solid var(--red);background:#fff0ee}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hidden{display:none!important}
+.progress{height:8px;background:#e5eaf3;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--blue);width:0}
+.notice{background:#fff7df;border:1px solid #f1d58a;padding:12px;border-radius:11px;font-size:13px}
+.answer{background:#f4f7fb;padding:10px;border-radius:10px;margin-top:9px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}header h1{font-size:22px}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>📘 UP Exam तैयारी ऐप</h1><p>उत्तर प्रदेश की विभिन्न प्रतियोगी परीक्षाओं के लिए विषयवार अभ्यास, मॉक टेस्ट और दैनिक करेंट अफेयर्स</p></div></header>
+<main class="wrap">
+<div class="tabs" id="tabs">
+<button class="active" data-tab="home">होम</button><button data-tab="practice">विषयवार अभ्यास</button><button data-tab="mock">मॉक टेस्ट</button><button data-tab="daily">दैनिक करेंट अफेयर्स</button><button data-tab="progress">मेरी प्रगति</button>
+</div>
+<section id="home" class="panel">
+<div class="card"><h2>अपनी तैयारी शुरू करें</h2><p class="muted">UP RO/ARO, UPSSSC PET, लेखपाल, पुलिस, सचिवालय, शिक्षक एवं अन्य UP परीक्षाओं के सामान्य विषय।</p>
+<div class="grid"><div class="stat"><b>6</b><span>मुख्य विषय</span></div><div class="stat"><b>10+</b><span>अभ्यास प्रश्न (डेमो)</span></div><div class="stat"><b>रोज़</b><span>करेंट अफेयर्स सेक्शन</span></div><div class="stat"><b>ऑफलाइन</b><span>बेसिक अभ्यास उपलब्ध</span></div></div></div>
+<div class="card"><h3>परीक्षा चुनें</h3><select id="exam"><option>सभी UP प्रतियोगी परीक्षाएँ</option><option>UP RO/ARO</option><option>UPSSSC PET</option><option>UP पुलिस</option><option>लेखपाल / VDO</option><option>अन्य UP परीक्षाएँ</option></select><p class="muted">यह चयन अभ्यास के विषयों को सीमित नहीं करता। अलग-अलग परीक्षाओं के नवीनतम आधिकारिक पाठ्यक्रम के अनुसार तैयारी करें।</p><button onclick="go('practice')">अभ्यास शुरू करें</button></div>
+<div class="card"><h3>महत्वपूर्ण सूचना</h3><div class="notice">यह अपग्रेडेड ढाँचा परीक्षा-वार मॉक टेस्ट, 10/25/50/100 प्रश्न चयन और तारीख-आधारित करेंट अफेयर्स सेक्शन देता है। अभी शामिल प्रश्न सीमित डेमो बैंक हैं—100 अलग-अलग सत्यापित प्रश्न और लाइव दैनिक करेंट अफेयर्स के लिए बड़ा प्रश्न बैंक/API अपडेट जोड़ना बाकी है। ऐप बिना इंटरनेट-स्रोत के ताज़ा समाचार का दावा नहीं करता।</div></div>
+</section>
+<section id="practice" class="panel hidden">
+<div class="card"><h2>विषयवार अभ्यास</h2><label>विषय चुनें</label><select id="subject"><option value="गणित">गणित</option><option value="रीजनिंग">रीजनिंग</option><option value="हिंदी">हिंदी</option><option value="कंप्यूटर">कंप्यूटर</option><option value="सामान्य ज्ञान">सामान्य ज्ञान</option><option value="उत्तर प्रदेश सामान्य ज्ञान">उत्तर प्रदेश सामान्य ज्ञान</option><option value="करेंट अफेयर्स">करेंट अफेयर्स</option></select><button style="margin-top:10px" onclick="startPractice()">प्रश्न शुरू करें</button></div>
+<div id="quizArea" class="card hidden"></div>
+</section>
+<section id="mock" class="panel hidden"><div class="card"><h2>परीक्षा-वार मॉक टेस्ट</h2>
+<label>परीक्षा चुनें</label><select id="mockExam"><option>सभी UP प्रतियोगी परीक्षाएँ</option><option>UP RO/ARO</option><option>UPSSSC PET</option><option>UP पुलिस</option><option>लेखपाल / VDO</option></select>
+<label>प्रश्नों की संख्या</label><select id="mockCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
+<label>समय सीमा</label><select id="duration"><option value="10">10 मिनट</option><option value="30">30 मिनट</option><option value="60">60 मिनट</option><option value="120">120 मिनट</option></select>
+<p class="muted">मॉक टेस्ट चुनी गई परीक्षा के सामान्य विषयों के अनुरूप बनाया गया है। आधिकारिक परीक्षा पैटर्न/नवीनतम पाठ्यक्रम अलग से जाँचें।</p>
+<button onclick="startMock()">मॉक टेस्ट शुरू करें</button><div id="timer" class="muted" style="margin-top:10px"></div></div><div id="mockArea" class="card hidden"></div></section>
+<section id="daily" class="panel hidden"><div class="card"><div class="row"><h2>दैनिक करेंट अफेयर्स क्विज़</h2><span class="muted" id="today"></span></div>
+<div class="notice">महत्वपूर्ण: आज के नवीनतम प्रश्न इस डेमो फ़ाइल में लाइव अपडेट नहीं होते। परीक्षा में पढ़ने से पहले PIB, सरकारी मंत्रालयों, UP सरकार और विश्वसनीय समाचार स्रोतों से तारीख व तथ्य जाँचें।</div>
+<p>हर तारीख के लिए राष्ट्रीय, अंतरराष्ट्रीय, अर्थव्यवस्था, विज्ञान-तकनीक, खेल और उत्तर प्रदेश करेंट अफेयर्स का अलग सेट रखा जा सकता है। नीचे तारीख चुनकर उस दिन का सेट खोलें।</p>
+<label>क्विज़ की तारीख</label><input type="date" id="dailyDate">
+<label>प्रश्नों की संख्या</label><select id="dailyCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
+<button onclick="startDaily()">चुनी हुई तारीख का अभ्यास खोलें</button>
+<p class="muted">नोट: तारीख चुनने से प्रश्न अपने-आप समाचार से नहीं आते। वास्तविक नवीनतम करेंट अफेयर्स के लिए विश्वसनीय स्रोत से सत्यापित प्रश्नों का दैनिक अपडेट/API कनेक्शन आवश्यक है।</p></div><div id="dailyArea" class="card hidden"></div></section>
+<section id="progress" class="panel hidden"><div class="card"><h2>मेरी प्रगति</h2><div class="grid"><div class="stat"><b id="attempts">0</b><span>कुल प्रयास</span></div><div class="stat"><b id="best">0%</b><span>सर्वश्रेष्ठ स्कोर</span></div></div><p class="muted">प्रगति इसी ब्राउज़र के लोकल स्टोरेज में सेव होती है। ब्राउज़र डेटा हटाने पर मिट सकती है।</p><button class="secondary" onclick="resetProgress()">प्रगति रीसेट करें</button></div></section>
+</main><footer>UP Exam तैयारी ऐप • अभ्यास सामग्री को आधिकारिक पाठ्यक्रम व नवीनतम अधिसूचनाओं से मिलाएँ।</footer>
+<script>
+const banks={
+"गणित":[
+["यदि 240 का 25% कितना है?",["40","50","60","70"],2,"240 × 25/100 = 60।"],
+["18 और 24 का महत्तम समापवर्तक क्या है?",["3","6","9","12"],1,"18 और 24 का सबसे बड़ा उभयनिष्ठ गुणनखंड 6 है।"]],
+"रीजनिंग":[
+["श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?",["36","40","42","44"],2,"अंतर 4, 6, 8, 10 है; अगला अंतर 12 होगा।"],
+["यदि CAT को DBU लिखा जाए, तो DOG को कैसे लिखेंगे?",["EPH","EOG","FPH","DPH"],0,"हर अक्षर के बाद वाला अक्षर लिया गया है।"]],
+"हिंदी":[
+["‘अग्नि’ का पर्यायवाची कौन-सा है?",["अनल","अंबर","अचल","अमृत"],0,"अनल का अर्थ अग्नि है।"],
+["‘जो कभी न मरे’ के लिए एक शब्द है—",["अजर","अमर","अटल","अभय"],1,"अमर का अर्थ है जिसकी मृत्यु न हो।"]],
+"कंप्यूटर":[
+["CPU का पूरा नाम क्या है?",["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],0,"CPU का पूरा नाम Central Processing Unit है।"],
+["कंप्यूटर में अस्थायी मेमोरी किसे कहते हैं?",["ROM","RAM","DVD","Hard Disk"],1,"RAM में डेटा अस्थायी रूप से रहता है।"]],
+"सामान्य ज्ञान":[
+["भारतीय संविधान कब लागू हुआ?",["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],1,"संविधान 26 जनवरी 1950 को लागू हुआ।"],
+["भारत का राष्ट्रीय जलीय जीव कौन है?",["मगरमच्छ","गंगा नदी डॉल्फिन","कछुआ","नीली व्हेल"],1,"गंगा नदी डॉल्फिन भारत का राष्ट्रीय जलीय जीव है।"]],
+"उत्तर प्रदेश सामान्य ज्ञान":[
+["उत्तर प्रदेश की राजधानी क्या है?",["कानपुर","प्रयागराज","लखनऊ","वाराणसी"],2,"लखनऊ उत्तर प्रदेश की राजधानी है।"],
+["दुधवा राष्ट्रीय उद्यान उत्तर प्रदेश के किस क्षेत्र में स्थित है?",["बुंदेलखंड","तराई क्षेत्र","पूर्वांचल","रोहिलखंड"],1,"दुधवा राष्ट्रीय उद्यान लखीमपुर खीरी के तराई क्षेत्र में है।"]],
+"करेंट अफेयर्स":[
+["करेंट अफेयर्स पढ़ते समय किसी सरकारी योजना की पुष्टि के लिए सबसे उपयुक्त प्राथमिक स्रोत क्या है?",["सोशल मीडिया पोस्ट","संबंधित मंत्रालय/सरकार की आधिकारिक वेबसाइट","अनाम मैसेज फॉरवर्ड","बिना स्रोत का ब्लॉग"],1,"योजना की जानकारी के लिए संबंधित मंत्रालय या सरकारी विभाग का आधिकारिक स्रोत प्राथमिक है।"]
+]};
+let current=[],idx=0,answers=[],mode="practice",timerId=null,remaining=0;
+function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='progress')loadProgress();}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+function startPractice(){mode="practice";current=banks[document.getElementById('subject').value]||[];begin('quizArea');}
+function selectCount(pool,n){
+  // Current bundled bank is a starter set. Expand it with verified questions to make
+  // every 25/50/100-question set fully unique.
+  let shuffled=[...pool].sort(()=>Math.random()-.5);
+  if(shuffled.length>=n) return shuffled.slice(0,n);
+  return shuffled;
+}
+function startDaily(){
+  mode="daily";
+  const date=document.getElementById('dailyDate').value || new Date().toISOString().slice(0,10);
+  const n=Number(document.getElementById('dailyCount').value);
+  const pool=banks["करेंट अफेयर्स"];
+  current=selectCount(pool,n);
+  document.getElementById('dailyArea').dataset.quizDate=date;
+  begin('dailyArea');
+}
+function startMock(){
+  mode="mock";
+  const exam=document.getElementById('mockExam').value;
+  const n=Number(document.getElementById('mockCount').value);
+  let pool=Object.values(banks).flat();
+  if(exam==="UP पुलिस") pool=[...banks["सामान्य ज्ञान"],...banks["हिंदी"],...banks["गणित"],...banks["रीजनिंग"],...banks["कंप्यूटर"]];
+  if(exam==="UP RO/ARO") pool=[...banks["हिंदी"],...banks["सामान्य ज्ञान"],...banks["उत्तर प्रदेश सामान्य ज्ञान"],...banks["कंप्यूटर"],...banks["गणित"],...banks["रीजनिंग"]];
+  if(exam==="UPSSSC PET" || exam==="लेखपाल / VDO") pool=[...banks["सामान्य ज्ञान"],...banks["उत्तर प्रदेश सामान्य ज्ञान"],...banks["हिंदी"],...banks["गणित"],...banks["रीजनिंग"]];
+  current=selectCount(pool,n);
+  remaining=Number(document.getElementById('duration').value)*60;
+  begin('mockArea');tick();
+}
+function begin(area){idx=0;answers=[];document.getElementById(area).classList.remove('hidden');render(area);}
+function render(area){let el=document.getElementById(area);if(idx>=current.length){finish(area);return;}let q=current[idx];el.innerHTML=`<div class="row"><b>प्रश्न ${idx+1}/${current.length}</b><span class="muted">${mode==='mock'?'मॉक टेस्ट':mode==='daily'?'दैनिक अभ्यास':'विषय अभ्यास'}</span></div><div class="progress"><span style="width:${(idx/current.length)*100}%"></span></div><h3>${q[0]}</h3><div id="opts"></div><div id="feedback"></div><div class="row" style="margin-top:12px"><button class="secondary" onclick="prev('${area}')" ${idx===0?'disabled':''}>पिछला</button><button onclick="next('${area}')">${idx===current.length-1?'परिणाम देखें':'अगला प्रश्न'}</button></div>`;let opts=el.querySelector('#opts');q[1].forEach((v,i)=>{let b=document.createElement('button');b.className='option'+(answers[idx]===i?' selected':'');b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>{answers[idx]=i;render(area)};opts.appendChild(b);});}
+function prev(area){if(idx>0){idx--;render(area)}}
+function next(area){if(answers[idx]===undefined){if(!confirm('आपने विकल्प नहीं चुना है। आगे बढ़ें?'))return;}idx++;render(area)}
+function finish(area){if(timerId){clearInterval(timerId);timerId=null;}let score=0;current.forEach((q,i)=>{if(answers[i]===q[2])score++});let pct=Math.round(score/current.length*100);saveResult(pct);let el=document.getElementById(area);el.innerHTML=`<h2>टेस्ट पूरा हुआ!</h2><div class="grid"><div class="stat"><b>${score}/${current.length}</b><span>सही उत्तर</span></div><div class="stat"><b>${pct}%</b><span>स्कोर</span></div></div><h3 style="margin-top:16px">उत्तर व व्याख्या</h3>`+current.map((q,i)=>`<div class="answer"><b>${i+1}. ${q[0]}</b><br>आपका उत्तर: ${answers[i]===undefined?'नहीं दिया':q[1][answers[i]]}<br>सही उत्तर: <b>${q[1][q[2]]}</b><br><span class="muted">${q[3]}</span></div>`).join('')+`<button style="margin-top:12px" onclick="${mode==='daily'?'startDaily()':mode==='mock'?'startMock()':'startPractice()'}">फिर से अभ्यास करें</button>`;document.getElementById('timer').textContent='';}
+function tick(){clearInterval(timerId);updateTimer();timerId=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timerId);timerId=null;idx=current.length;finish('mockArea');}},1000)}
+function updateTimer(){let m=Math.floor(remaining/60),s=remaining%60;document.getElementById('timer').textContent=`शेष समय: ${m}:${String(s).padStart(2,'0')}`;}
+function saveResult(p){let d=JSON.parse(localStorage.getItem('upExamProgress')||'{"attempts":0,"best":0}');d.attempts++;d.best=Math.max(d.best,p);localStorage.setItem('upExamProgress',JSON.stringify(d));}
+function loadProgress(){let d=JSON.parse(localStorage.getItem('upExamProgress')||'{"attempts":0,"best":0}');document.getElementById('attempts').textContent=d.attempts;document.getElementById('best').textContent=d.best+'%';}
+function resetProgress(){if(confirm('क्या आप पूरी प्रगति मिटाना चाहते हैं?')){localStorage.removeItem('upExamProgress');loadProgress();}}
+document.getElementById('today').textContent=new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('dailyDate').value=new Date().toISOString().slice(0,10);
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+}
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "UP Exam तैयारी ऐप",
+  "short_name": "UP Exam",
+  "description": "उत्तर प्रदेश प्रतियोगी परीक्षाओं के लिए विषयवार अभ्यास और मॉक टेस्ट",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#142d68",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
