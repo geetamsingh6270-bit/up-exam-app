@@ -1,4 +1,4 @@
-const CACHE = "up-exam-app-v24";
+const CACHE = "up-exam-app-v25";
 const FILES = ["./", "./index.html", "./question-bank.js", "./question-batch-1.js", "./hindi-study.js", "./hindi-mcq-extra.js", "./hindi-hard-topics.js", "./study-roadmap.js", "./study-roadmap-v17.js", "./topic-quizzes-v1.js", "./study-enhancements-v1.js", "./study-enhancements-v2.js", "./study-enhancements-v3.js", "./study-enhancements-v4.js", "./history-click-details-v1.js", "./history-click-details-v2.js", "./manifest.webmanifest", "./icon.svg", "./news.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES).catch(()=>{})));
