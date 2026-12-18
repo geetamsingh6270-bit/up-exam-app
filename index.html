@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 <div id="hindiNotes" class="answer" style="white-space:pre-wrap;line-height:1.8"></div>
 <div class="row" style="margin-top:12px"><button onclick="startHindiTopicPractice()">इसी टॉपिक का MCQ टेस्ट शुरू करें</button></div>
 </div><div id="hindiQuizArea" class="card hidden"></div></section>
-<section id="roadmap" class="panel hidden"><div class="card"><h2>🧭 सभी विषयों का 80/20 अध्ययन रोडमैप</h2><p class="muted">पहले उच्च-प्राथमिकता अवधारणाएँ पढ़ें, फिर टॉपिक मैप और Sticky Notes से रिवीजन करें।</p><label>विषय चुनें</label><select id="roadmapSubject"></select><div id="roadmapContent"></div><div id="roadmapQuizArea" class="card hidden"></div></div></section>
+<section id="roadmap" class="panel hidden"><div class="card"><h2>🧭 सभी विषयों का 80/20 अध्ययन रोडमैप</h2><p class="muted">पहले उच्च-प्राथमिकता अवधारणाएँ पढ़ें, फिर टॉपिक मैप और Sticky Notes से रिवीजन करें।</p><label>विषय चुनें</label><select id="roadmapSubject"></select><div id="savedNotesPanel" class="answer" style="margin:12px 0"></div><div id="roadmapContent"></div><div id="roadmapQuizArea" class="card hidden"></div></div></section>
 <section id="mock" class="panel hidden"><div class="card"><h2>परीक्षा-वार मॉक टेस्ट</h2>
 <label>परीक्षा चुनें</label><select id="mockExam"><option>सभी UP प्रतियोगी परीक्षाएँ</option><option>UP RO/ARO</option><option>UPSSSC PET</option><option>UP पुलिस</option><option>लेखपाल / VDO</option></select>
 <label>प्रश्नों की संख्या</label><select id="mockCount"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option><option value="100">100 प्रश्न</option></select>
@@ -201,8 +201,7 @@ initHindiStudy();
 initRoadmap();
 loadLiveNews();
 </script>
-<script src="./study-enhancements-v1.js"></script>
-<script src="./study-enhancements-v2.js"></script>
+<script src="./study-enhancements-v3.js"></script>
 <script>
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
