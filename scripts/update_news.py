@@ -8,12 +8,14 @@ from pathlib import Path
 import html
 import re
 
-FEED = "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3&reg=48"
-
+FEED = "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3"
 request = urllib.request.Request(
     FEED,
-    headers={"User-Agent": "UPExamNewsBot/1.0"}
-)
+    headers={
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "application/rss+xml, application/xml, text/xml, */*",
+    "Referer": "https://www.pib.gov.in/"
+    }
 
 with urllib.request.urlopen(request, timeout=30) as response:
     raw = response.read()
